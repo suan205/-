@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>关于小屋 · 像素小屋</title>
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/site.css">
+    <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+    <header class="site-nav">
+        <div class="nav-inner">
+            <a class="nav-logo" href="index.html">
+                <span class="nav-logo-mark">房</span>
+                <span>像素小屋</span>
+            </a>
+            <button class="nav-toggle" id="nav-toggle" type="button"
+                    aria-expanded="false" aria-controls="nav-links">菜单</button>
+            <nav class="nav-links" id="nav-links">
+                <a href="index.html">首页</a>
+                <a href="articles.html">笔记书库</a>
+                <a href="guestbook.html">留言墙</a>
+                <a href="about.html">关于</a>
+                <a href="login.html" data-nav-auth>登录</a>
+                <a href="register.html" data-nav-auth>注册</a>
+                <a href="dashboard.html" data-nav-me hidden>我的主页</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page page-narrow">
+        <section class="pixel-card about-card">
+            <h1 class="pixel-title about-title">关于这个小屋</h1>
+            <p class="about-text">
+                像素小屋是一个很小的个人站点。它不做什么大生意，也没有复杂的后台，
+                只是把「我读过的」「我想过的」按时间排好，放在一个能长期打开的地方。
+            </p>
+            <p class="about-text">
+                名字里的「像素」来自它的样子：直角、粗边框、粉色描边、一点点立体阴影。
+                
+            </p>
+
+            <dl class="about-facts">
+                <div class="about-fact">
+                    <dt>站点类型</dt>
+                    <dd>个人读书笔记站</dd>
+                </div>
+                <div class="about-fact">
+                    <dt>页面数量</dt>
+                    <dd>8 个页面（含登录与个人主页）</dd>
+                </div>
+                <div class="about-fact">
+                    <dt>技术栈</dt>
+                    <dd>HTML + CSS + 原生 JavaScript</dd>
+                </div>
+                <div class="about-fact">
+                    <dt>后端</dt>
+                    <dd>课程提供的 FastAPI 登录接口</dd>
+                </div>
+                <div class="about-fact">
+                    <dt>数据存放</dt>
+                    <dd>笔记写在 notes-data.js，留言存本地</dd>
+                </div>
+                <div class="about-fact">
+                    <dt>适配</dt>
+                    <dd>手机 / 平板 / 桌面三档断点</dd>
+                </div>
+            </dl>
+
+            <h2 class="section-title" style="margin-top:34px;">建站时间线</h2>
+            <ul class="timeline">
+                <li>
+                    <span class="timeline-time">2026 年 11 月</span>
+                    完成首页、登录页、注册页、个人主页四个页面，跑通注册 → 登录 → 刷新仍登录 → 退出的完整流程。
+                </li>
+                <li>
+                    <span class="timeline-time">2026 年 12 月</span>
+                    扩展成完整站点：新增笔记书库、笔记详情、留言墙、关于页，统一顶部导航与页脚。
+                </li>
+                <li>
+                    <span class="timeline-time">下一步</span>
+                    想把笔记数据挪到后端，做成真正能增删改查的小型内容管理站点。
+                </li>
+            </ul>
+
+            <p class="about-note">
+                说明：本站的「笔记」是静态数据，写在 <code>js/notes-data.js</code> 里；
+                「留言墙」的留言保存在浏览器本地（localStorage），换设备或清缓存就看不到了。
+                这两处都不涉及服务器，是为了让前端部分能独立跑起来。
+            </p>
+        </section>
+    </main>
+
+    <footer class="site-foot">
+        <div class="foot-inner">
+            <div>
+                <p class="foot-brand">像素小屋 · PIXEL HOME</p>
+                <p class="foot-desc">
+                    记录读书、日常和学习方法的小站。页面用原生 HTML / CSS / JavaScript 手写，
+                    登录与注册功能由课程提供的 FastAPI 接口支持。
+                </p>
+            </div>
+            <nav class="foot-links">
+                <a href="index.html">首页</a>
+                <a href="articles.html">笔记书库</a>
+                <a href="guestbook.html">留言墙</a>
+                <a href="about.html">关于本站</a>
+                <a href="login.html">登录</a>
+                <a href="register.html">注册</a>
+            </nav>
+            <p class="foot-copy">© <span id="foot-year">2026</span> 像素小屋 · 前端课程作业 · HTML / CSS / JavaScript</p>
+        </div>
+    </footer>
+
+    <script type="module" src="js/site.js"></script>
+</body>
+</html>

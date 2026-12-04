@@ -1,55 +1,44 @@
 /* 登录后个人主页样式 */
-
 .dash{
-  position:relative;
-  z-index:1;
-  min-height:100vh;
+  flex:1 0 auto;
+  width:100%;
   display:flex;
   align-items:center;
   justify-content:center;
-  padding:48px 20px;
+  padding:48px 20px 64px;
 }
-
 .dash-card{
   width:100%;
   max-width:660px;
 }
-
 .dash-head{
   display:flex;
   align-items:center;
   gap:22px;
 }
-
-
 .dash-hi{
   margin:0 0 6px;
   font-size:13px;
   letter-spacing:.22em;
   color:#a8778f;
 }
-
 .dash-name{
   font-size:34px;
   word-break:break-all;
 }
-
 .dash-sub{
   margin:22px 0 0;
   font-size:13px;
   line-height:1.8;
   color:#a8778f;
 }
-
 .dash-sub.ok{color:#2f9e73;}
 .dash-sub.error{color:#d9457c;}
-
 .dash-info{
   margin:24px 0 0;
   padding:0;
   border-top:2px dashed #ffd3e6;
 }
-
 .dash-info > div{
   display:flex;
   align-items:baseline;
@@ -57,7 +46,6 @@
   padding:12px 2px;
   border-bottom:2px dashed #ffeaf4;
 }
-
 .dash-info dt{
   flex:0 0 96px;
   width:96px;
@@ -65,7 +53,6 @@
   letter-spacing:.1em;
   color:#a8778f;
 }
-
 .dash-info dd{
   flex:1;
   margin:0;
@@ -73,11 +60,16 @@
   color:#7d4a63;
   word-break:break-all;
 }
-
 .dash-actions{
   display:flex;
   flex-wrap:wrap;
   gap:14px;
   margin-top:26px;
 }
-
+@media (max-width:600px){
+  .dash{padding:28px 14px 44px;}
+  .dash-card{padding:26px 20px;}
+  .dash-name{font-size:24px;}
+  .dash-info dt{flex:0 0 76px;width:76px;font-size:12px;}
+  .dash-actions .pixel-btn{flex:1 1 100%;padding:12px 18px;font-size:15px;}
+}

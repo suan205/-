@@ -1,30 +1,31 @@
 /**
  * 首页逻辑（web/js/home.js）
- * 如果本地有有效 Token，就在首页多显示一个“进入我的主页”的入口。
+ * 从 notes-data.js 里按日期取最新 3 篇，渲染到「最新笔记」区域。
  */
+import { NOTES, categoryLabel } from "./notes-data.js";
 
-import { loadCurrentUser, clearToken } from "./auth.js";
+const listEl = document.getElementById("latest-list");
 
-const loggedTip = document.getElementById("home-logged");
-const actions = document.getElementById("home-actions");
-
-function showLoggedIn(user) {
-  loggedTip.hidden = false;
-  loggedTip.textContent = `当前已登录：${user.username}`;
-
-  const enter = document.createElement("a");
-  enter.className = "pixel-btn";
-  enter.href = "dashboard.html";
-  enter.textContent = "进入我的主页";
-  actions.appendChild(enter);
+/** 一篇笔记的卡片结构（和书库列表页保持一致） */
+function cardHTML(note) {
+  return `
+    <article class="note-card">
+      <p class="note-top">
+        <span class="tag">${categoryLabel(note.category)}</span>
+        <span>${note.date}</span>
+      </p>
+      <h3 class="note-title">${note.title}</h3>
+      <p class="note-excerpt">${note.excerpt}</p>
+      <p class="note-foot">
+        <span>${note.tags.join(" · ")}</span>
+        <a class="note-link" href="article.html?id=${note.id}">阅读 →</a>
+      </p>
+    </article>
+  `;
 }
 
-(async function init() {
-  const result = await loadCurrentUser();
-  if (result.user) {
-    showLoggedIn(result.user);
-  } else if (result.reason === "401") {
-    // Token 过期或失效，静默清掉，首页继续当游客页使用
-    clearToken();
-  }
-})();
+const latest = NOTES.slice()
+  .sort((a, b) => b.date.localeCompare(a.date))
+  .slice(0, 3);
+
+if (listEl) listEl.innerHTML = latest.map(cardHTML).join("");

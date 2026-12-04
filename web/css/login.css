@@ -1,45 +1,37 @@
 /* 登录页 + 注册页样式（login.html / register.html 共用） */
-
 .auth-page{
-  position:relative;
-  z-index:1;
-  min-height:100vh;
+  flex:1 0 auto;
+  width:100%;
   display:flex;
   align-items:center;
   justify-content:center;
-  padding:48px 20px;
+  padding:48px 20px 64px;
 }
-
 .auth-card{
   width:100%;
   max-width:560px;
 }
-
 .auth-card .pixel-title{
   display:block;
   margin:0 0 30px;
   font-size:34px;
   text-align:center;
 }
-
 .auth-form{
   margin:0;
 }
-
 .auth-actions{
   display:flex;
   flex-direction:column;
   align-items:center;
   margin-top:28px;
 }
-
 .auth-switch{
   margin:20px 0 0;
   font-size:13px;
   color:#a8778f;
   text-align:center;
 }
-
 .auth-switch a{
   margin-left:6px;
   color:#e9558d;
@@ -47,18 +39,19 @@
   border-bottom:2px solid #ffd3e6;
   padding-bottom:1px;
 }
-
 .auth-switch a:hover{
   border-bottom-color:#ff8fba;
 }
-
 .register-card{
   max-width:560px;
 }
-
 .register-card .pixel-title{
   font-size:30px;
   letter-spacing:.12em;
 }
-
-
+@media (max-width:600px){
+  .auth-page{padding:28px 14px 44px;}
+  .auth-card{padding:26px 20px;}
+  .auth-card .pixel-title{font-size:24px;margin-bottom:22px;}
+  .pixel-btn.wide{max-width:none;}
+}

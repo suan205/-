@@ -1,13 +1,10 @@
-
 *{box-sizing:border-box;}
-
 body{
   margin:0;
   min-height:100vh;
   color:#7d4a63;
   font-family:"Zpix","Fusion Pixel 12px","Silkscreen","Microsoft YaHei","Segoe UI",system-ui,sans-serif;
   letter-spacing:.03em;
-
   /* 页面背景 */
   background-color:#ffeef6;
   background-image:url("../img/login-bg.png");
@@ -15,10 +12,8 @@ body{
   background-size:cover;
   background-repeat:no-repeat;
   background-attachment:fixed;
-
   -webkit-font-smoothing:antialiased;
 }
-
 .pixel-card{
   position:relative;
   background:#fffdfe;
@@ -37,9 +32,7 @@ body{
   text-shadow:
     2px 0 0 #fff, -2px 0 0 #fff, 0 2px 0 #fff, 0 -2px 0 #fff;
 }
-
 /* ------------------------- 按钮 ------------------------- */
-
 .pixel-btn{
   display:inline-flex;
   align-items:center;
@@ -58,35 +51,27 @@ body{
   background-color: #f378b1;
   transition:transform .08s ease, filter .15s ease;
 }
-
 .pixel-btn:hover{filter:brightness(1.04);}
-
 .pixel-btn:active{
   transform:translateY(4px);
 }
-
 .pixel-btn:disabled{
   cursor:not-allowed;
   filter:grayscale(.25) brightness(.96);
 }
-
 .pixel-btn.ghost{
   color:#e9558d;
   background:#fff;
   text-shadow:none;
 }
-
 .pixel-btn.wide{width:100%;max-width:280px;}
-
 /* ------------------------- 输入框 ------------------------- */
-
 .field{
   display:flex;
   align-items:center;
   gap:16px;
   margin-bottom:18px;
 }
-
 .field-label{
   flex:0 0 66px;
   width:66px;
@@ -94,7 +79,6 @@ body{
   color:#8f5d76;
   letter-spacing:.12em;
 }
-
 .pixel-input{
   flex:1;
   min-width:0;
@@ -111,14 +95,11 @@ body{
   box-shadow:inset 3px 3px 0 rgba(255,199,222,.45), 3px 3px 0 #fff;
   transition:border-color .15s ease, background .15s ease;
 }
-
 .pixel-input::placeholder{color:#e4b0c8;}
-
 .pixel-input:focus{
   border-color:#ff8fba;
   background:#fff;
 }
-
 .peek{
   flex:0 0 auto;
   padding:0 2px;
@@ -131,9 +112,7 @@ body{
   cursor:pointer;
   letter-spacing:.08em;
 }
-
 /* ------------------------- 提示文字 ------------------------- */
-
 .form-tip{
   min-height:22px;
   margin:14px 0 0;
@@ -142,10 +121,5 @@ body{
   letter-spacing:.04em;
   color:#a8778f;
 }
-
 .form-tip.error{color:#d9457c;}
 .form-tip.ok{color:#2f9e73;}
-
-
-
-

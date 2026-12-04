@@ -5,9 +5,30 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>我的主页 · 像素小屋</title>
     <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/site.css">
     <link rel="stylesheet" href="css/dashboard.css">
 </head>
 <body>
+    <header class="site-nav">
+        <div class="nav-inner">
+            <a class="nav-logo" href="index.html">
+                <span class="nav-logo-mark">房</span>
+                <span>像素小屋</span>
+            </a>
+            <button class="nav-toggle" id="nav-toggle" type="button"
+                    aria-expanded="false" aria-controls="nav-links">菜单</button>
+            <nav class="nav-links" id="nav-links">
+                <a href="index.html">首页</a>
+                <a href="articles.html">笔记书库</a>
+                <a href="guestbook.html">留言墙</a>
+                <a href="about.html">关于</a>
+                <a href="login.html" data-nav-auth>登录</a>
+                <a href="register.html" data-nav-auth>注册</a>
+                <a href="dashboard.html" data-nav-me hidden>我的主页</a>
+            </nav>
+        </div>
+    </header>
+
     <main class="dash">
         <section class="pixel-card dash-card">
             <div class="dash-head">
@@ -16,9 +37,7 @@
                     <h1 class="pixel-title dash-name" id="username">加载中…</h1>
                 </div>
             </div>
-
             <p class="dash-sub" id="state">正在通过 /api/auth/me 校验登录状态…</p>
-
             <dl class="dash-info">
                 <div>
                     <dt>用户名</dt>
@@ -41,16 +60,36 @@
                     <dd id="info-token">—</dd>
                 </div>
             </dl>
-
             <div class="dash-actions">
                 <button class="pixel-btn" id="refresh-btn" type="button">重新校验</button>
                 <button class="pixel-btn ghost" id="logout-btn" type="button">退出登录</button>
             </div>
-
             <p class="form-tip" id="dash-tip"></p>
         </section>
     </main>
 
+    <footer class="site-foot">
+        <div class="foot-inner">
+            <div>
+                <p class="foot-brand">像素小屋 · PIXEL HOME</p>
+                <p class="foot-desc">
+                    记录读书、日常和学习方法的小站。页面用原生 HTML / CSS / JavaScript 手写，
+                    登录与注册功能由课程提供的 FastAPI 接口支持。
+                </p>
+            </div>
+            <nav class="foot-links">
+                <a href="index.html">首页</a>
+                <a href="articles.html">笔记书库</a>
+                <a href="guestbook.html">留言墙</a>
+                <a href="about.html">关于本站</a>
+                <a href="login.html">登录</a>
+                <a href="register.html">注册</a>
+            </nav>
+            <p class="foot-copy">© <span id="foot-year">2026</span> 像素小屋 · 前端课程作业 · HTML / CSS / JavaScript</p>
+        </div>
+    </footer>
+
+    <script type="module" src="js/site.js"></script>
     <script type="module" src="js/dashboard.js"></script>
 </body>
 </html>

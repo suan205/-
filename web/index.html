@@ -3,32 +3,223 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>像素小屋 · 首页</title>
+    <title>像素小屋 · 个人主页</title>
     <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/site.css">
+    <link rel="stylesheet" href="css/pages.css">
     <link rel="stylesheet" href="css/home.css">
 </head>
 <body>
-    <main class="home">
-        <section class="pixel-card home-card">
-           
-            <h1 class="pixel-title home-title">像素小屋</h1>
+    <header class="site-nav">
+        <div class="nav-inner">
+            <a class="nav-logo" href="index.html">
+                <span class="nav-logo-mark">房</span>
+                <span>像素小屋</span>
+            </a>
+            <button class="nav-toggle" id="nav-toggle" type="button"
+                    aria-expanded="false" aria-controls="nav-links">菜单</button>
+            <nav class="nav-links" id="nav-links">
+                <a href="index.html">首页</a>
+                <a href="articles.html">笔记书库</a>
+                <a href="guestbook.html">留言墙</a>
+                <a href="about.html">关于</a>
+                <a href="login.html" data-nav-auth>登录</a>
+                <a href="register.html" data-nav-auth>注册</a>
+                <a href="dashboard.html" data-nav-me hidden>我的主页</a>
+            </nav>
+        </div>
+    </header>
 
-            <p class="home-sub">
-                快来入住吧！<br>
-                O(∩_∩)O
+    <main class="page">
+        <header class="house-head">
+            <p class="hero-kicker">PIXEL HOME · 个人主页</p>
+            <h1 class="pixel-title house-title">像素小屋</h1>
+            <p class="section-desc">
+                一张俯视平面图：四个房间，四个去处。把鼠标放到房间上，门会亮起来——点门就进那间屋子。
+            </p>
+        </header>
+
+        <section class="house" aria-label="像素小屋平面图">
+
+            <a class="room living" href="#living">
+                <span class="room-name">客厅 <em>· 自我介绍</em></span>
+                <span class="art"><i class="art-a"></i><i class="art-b"></i></span>
+                <span class="sofa"><i class="sofa-back"></i><i class="sofa-cushion"></i><i class="sofa-cushion b"></i></span>
+                <span class="rug"></span>
+                <span class="dog" aria-hidden="true">
+                    <i class="d-body"></i><i class="d-head"></i><i class="d-ear"></i>
+                    <i class="d-eye"></i><i class="d-nose"></i><i class="d-tail"></i>
+                    <i class="d-leg l"></i><i class="d-leg r"></i>
+                </span>
+                <span class="plant"></span>
+                <span class="door" aria-hidden="true"></span>
+                <span class="room-hint">沙发和一只咖色小鹿犬</span>
+            </a>
+
+            <a class="room study" href="#study">
+                <span class="room-name">书房 <em>· 课程与笔记</em></span>
+                <img class="prop shelf-img" src="img/shelf-novels.svg" alt="">
+                <span class="headphones-wall"></span>
+                <img class="prop phones-img" src="img/headphones.svg" alt="">
+                <span class="desk"><i class="desk-top"></i><i class="desk-screen"></i><i class="desk-leg"></i><i class="desk-leg r"></i></span>
+                <span class="lamp"><i class="lamp-shade"></i><i class="lamp-pole"></i></span>
+                <span class="door" aria-hidden="true"></span>
+                <span class="room-hint">学习</span>
+            </a>
+
+            <a class="room bed" href="#bed">
+                <span class="room-name">卧室 <em>· 爱好与布置</em></span>
+                <span class="bed-body"><i class="pillow"></i><i class="quilt"></i></span>
+                <img class="prop hamster-img" src="img/hamster-pillow.svg" alt="">
+                <img class="prop chestnut-img" src="img/chestnut-pillow.svg" alt="">
+                <span class="rug rug-bed"></span>
+                <img class="prop stick-img" src="img/lightstick.svg" alt="">
+                <img class="prop album-img" src="img/albums.svg" alt="">
+                <span class="window"><i class="win-light"></i></span>
+                <span class="frame"><i class="frame-dot"></i></span>
+                <span class="stars" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="door" aria-hidden="true"></span>
+                <span class="room-hint">抱枕、应援棒、小说和专辑</span>
+            </a>
+
+            <a class="room kitchen" href="#kitchen">
+                <span class="room-name">厨房 <em>· 喜欢的食物</em></span>
+                <span class="cabinet"><i class="cab-door"></i><i class="cab-door b"></i></span>
+                <span class="stove"><i class="pot"></i><i class="steam"></i></span>
+                <span class="table"><i class="bowl"></i><i class="chopstick"></i></span>
+                <span class="fridge"></span>
+                <span class="door" aria-hidden="true"></span>
+                <span class="room-hint">锅里正炖着汤</span>
+            </a>
+        </section>
+
+        <section class="panel pixel-card" id="living">
+            <div class="panel-head">
+                <h2 class="panel-title">客厅</h2>
+                <span class="tag">自我介绍</span>
+            </div>
+            <p class="panel-text">
+                你好，我是这间小屋的主人。信息管理与信息系统专业，大一在读，白天上课，晚上写点东西。
+                这里不放励志故事，只放我读过的书、试过的方法和一些没头没尾的心情。
+            </p>
+            <p class="panel-text">
+                写这个站的原因很朴素：想把散在备忘录里的东西收进一个能长期打开的地方。
+                像素风是顺手选的——直角、粗边框、一块粉底，简单但不难看。
             </p>
 
-            <p class="home-logged" id="home-logged" hidden></p>
-
-            <div class="home-actions" id="home-actions">
-                <a class="pixel-btn" href="login.html">登 录</a>
-                <a class="pixel-btn ghost" href="register.html">注 册</a>
+            <div class="facts-inline">
+                <span class="fact-chip"><em>在读</em> 信息管理与信息系统 · 大一</span>
+                <span class="fact-chip"><em>在做</em> 学 HTML / CSS / Python</span>
+                <span class="fact-chip"><em>每天</em> 读书 30 分钟</span>
             </div>
 
-            <p class="home-tip">登录成功后会进入个人主页</p>
+            <div class="dog-note">
+                <span class="dog dog-big" aria-hidden="true">
+                    <i class="d-body"></i><i class="d-head"></i><i class="d-ear"></i>
+                    <i class="d-eye"></i><i class="d-nose"></i><i class="d-tail"></i>
+                    <i class="d-leg l"></i><i class="d-leg r"></i>
+                </span>
+                <p class="dog-text">
+                    它叫「熊大」，是我养的一只咖色的小鹿犬，立耳朵、浅色的眉毛和胡子是天生的。
+                    负责在客厅的睡觉、在我写代码的时候扒拉沙发和我的脚。
+                </p>
+            </div>
+        </section>
+
+        <section class="panel pixel-card" id="study">
+            <div class="panel-head">
+                <h2 class="panel-title">书房</h2>
+                <span class="tag">我的课程 / 笔记</span>
+            </div>
+            <p class="panel-text">这学期的课表，和正在啃的东西。</p>
+            <ul class="course-list">
+                <li><span class="course-name">程序设计基础</span><span class="course-note">HTML / CSS / JavaScript</span></li>
+                <li><span class="course-name">高等数学</span><span class="course-note">不会啊不会</span></li>
+                <li><span class="course-name">信息管理与信息系统导论</span><span class="course-note">专业入门课不懂呀</span></li>
+                <li><span class="course-name">大学英语</span><span class="course-note">听力是弱项</span></li>
+            </ul>
+
+            <div class="panel-sub">
+                <h3 class="panel-subtitle">最新笔记</h3>
+                <a class="section-more" href="articles.html">去书库看全部 →</a>
+            </div>
+            <div class="note-grid panel-notes" id="latest-list"></div>
+        </section>
+
+        <section class="panel pixel-card" id="bed">
+            <div class="panel-head">
+                <h2 class="panel-title">卧室</h2>
+                <span class="tag">爱好与房间布置</span>
+            </div>
+            <p class="panel-text">
+                卧室是全屋最挤的一间：小说堆在床头，耳机挂在墙上，应援棒立在床边，
+                两只抱枕占了半张床。
+            </p>
+            <div class="hobby-grid">
+                <div class="hobby-card">
+                    <span class="hobby-icon">📖</span>
+                    <span class="hobby-name">读小说</span>
+                    <span class="hobby-desc">书架构子上那排就是。</span>
+                </div>
+                <div class="hobby-card">
+                    <span class="hobby-icon">🎧</span>
+                    <span class="hobby-name">听广播剧</span>
+                    <span class="hobby-desc">简直是精神良药！！！</span>
+                </div>
+                <div class="hobby-card">
+                    <span class="hobby-icon">🟢</span>
+                    <span class="hobby-name">地租应援棒</span>
+                    <span class="hobby-desc">绿色的那根应援棒，充电灯一亮房间不用开灯了，Neo got my back。</span>
+                </div>
+            </div>
+            <ul class="deco-list">
+                <li><span class="deco-label">床头</span>一盏暖黄色的星星灯，睡着前一直开着</li>
+                <li><span class="deco-label">床上</span>仓鼠抱枕粉耳朵粉腮红，栗子抱枕顶着一张生气脸，两只占半张床</li>
+                <li><span class="deco-label">床边</span>应援棒，配一张循环播放的专辑</li>
+                <li><span class="deco-label">窗台</span>一盆多肉，养了半年没死</li>
+            </ul>
+        </section>
+
+        <section class="panel pixel-card" id="kitchen">
+            <div class="panel-head">
+                <h2 class="panel-title">厨房</h2>
+                <span class="tag">喜欢的食物</span>
+            </div>
+            <p class="panel-text">
+                欧一吸欧一吸！
+            </p>
+            <div class="food-grid">
+                <div class="food-card"><span class="food-emoji">🍜</span><span class="food-name">泡面，板面，拌面，还有川味面！</span><span class="food-desc">爱吃面爱吃面</span></div>
+                <div class="food-card"><span class="food-emoji">🥬</span><span class="food-name">土豆丝，风味茄子，还有我妈做的所有菜</span><span class="food-desc">老干妈香菇酱搞馒头里头好吃爆了</span></div>
+                <div class="food-card"><span class="food-emoji">🥟</span><span class="food-name">水饺</span><span class="food-desc">必须得是韭菜鸡蛋馅的呀</span></div>
+                <div class="food-card"><span class="food-emoji">🥛</span><span class="food-name">黑芝麻豆浆，牛奶，鸡蛋</span><span class="food-desc">健康健康健康</span></div>
+            </div>
+            <p class="panel-note">想留一句「你最近在吃什么」，去 <a href="guestbook.html">留言墙</a> 写下来。</p>
         </section>
     </main>
 
+    <footer class="site-foot">
+        <div class="foot-inner">
+            <div>
+                <p class="foot-brand">像素小屋 · PIXEL HOME</p>
+                <p class="foot-desc">
+                    记录读书、日常和学习方法的小站。页面用原生 HTML / CSS / JavaScript 手写，
+                    登录与注册功能由课程提供的 FastAPI 接口支持。
+                </p>
+            </div>
+            <nav class="foot-links">
+                <a href="index.html">首页</a>
+                <a href="articles.html">笔记书库</a>
+                <a href="guestbook.html">留言墙</a>
+                <a href="about.html">关于本站</a>
+                <a href="login.html">登录</a>
+                <a href="register.html">注册</a>
+            </nav>
+            <p class="foot-copy">© <span id="foot-year">2026</span> 像素小屋 · 前端课程作业 · HTML / CSS / JavaScript</p>
+        </div>
+    </footer>
+
+    <script type="module" src="js/site.js"></script>
     <script type="module" src="js/home.js"></script>
 </body>
 </html>

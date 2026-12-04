@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>留言墙 · 像素小屋</title>
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/site.css">
+    <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+    <header class="site-nav">
+        <div class="nav-inner">
+            <a class="nav-logo" href="index.html">
+                <span class="nav-logo-mark">房</span>
+                <span>像素小屋</span>
+            </a>
+            <button class="nav-toggle" id="nav-toggle" type="button"
+                    aria-expanded="false" aria-controls="nav-links">菜单</button>
+            <nav class="nav-links" id="nav-links">
+                <a href="index.html">首页</a>
+                <a href="articles.html">笔记书库</a>
+                <a href="guestbook.html">留言墙</a>
+                <a href="about.html">关于</a>
+                <a href="login.html" data-nav-auth>登录</a>
+                <a href="register.html" data-nav-auth>注册</a>
+                <a href="dashboard.html" data-nav-me hidden>我的主页</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page page-narrow">
+        <div class="section-head">
+            <div>
+                <h1 class="pixel-title page-title">留言墙</h1>
+                <p class="section-desc">不用注册也能留言。写点什么吧，哪怕只是一句「今天天气不错」。</p>
+            </div>
+        </div>
+
+        <!-- 留言表单（本页的核心交互） -->
+        <section class="pixel-card">
+            <form id="gb-form" class="gb-form" novalidate>
+                <div class="gb-row">
+                    <label class="field-label" for="gb-name">昵称</label>
+                    <input class="pixel-input" id="gb-name" name="name" type="text"
+                           placeholder="随便取一个，最多 12 个字" maxlength="12" autocomplete="nickname">
+                </div>
+
+                <div class="gb-row">
+                    <label class="field-label" for="mood-row">心情</label>
+                    <div class="mood-row" id="mood-row" role="group" aria-label="选择今天的心情">
+                        <button class="mood-btn is-active" type="button" data-mood="😀" aria-pressed="true">😀</button>
+                        <button class="mood-btn" type="button" data-mood="🥹" aria-pressed="false">🥹</button>
+                        <button class="mood-btn" type="button" data-mood="😴" aria-pressed="false">😴</button>
+                        <button class="mood-btn" type="button" data-mood="🤔" aria-pressed="false">🤔</button>
+                        <button class="mood-btn" type="button" data-mood="🌙" aria-pressed="false">🌙</button>
+                    </div>
+                </div>
+
+                <div class="field-col">
+                    <label class="field-label" for="gb-text">留言内容</label>
+                    <textarea class="gb-textarea" id="gb-text" name="text" maxlength="200"
+                              placeholder="最近在读哪本书？或者今天有什么想说的…"></textarea>
+                    <p class="gb-count"><span id="gb-count">0</span> / 200</p>
+                </div>
+
+                <p class="form-tip" id="gb-tip">留言只保存在你自己的浏览器里，不会上传到服务器。</p>
+
+                <div class="gb-submit-row">
+                    <button class="pixel-btn" id="gb-submit" type="submit">贴到墙上</button>
+                    <button class="peek" id="gb-reset" type="reset">重写</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- 已留言列表 -->
+        <section class="gb-wall">
+            <div class="section-head">
+                <h2 class="section-title">墙上的字</h2>
+                <button class="peek" id="gb-clear" type="button">清空全部</button>
+            </div>
+            <div class="gb-list" id="gb-list"></div>
+        </section>
+    </main>
+
+    <footer class="site-foot">
+        <div class="foot-inner">
+            <div>
+                <p class="foot-brand">像素小屋 · PIXEL HOME</p>
+                <p class="foot-desc">
+                    记录读书、日常和学习方法的小站。页面用原生 HTML / CSS / JavaScript 手写，
+                    登录与注册功能由课程提供的 FastAPI 接口支持。
+                </p>
+            </div>
+            <nav class="foot-links">
+                <a href="index.html">首页</a>
+                <a href="articles.html">笔记书库</a>
+                <a href="guestbook.html">留言墙</a>
+                <a href="about.html">关于本站</a>
+                <a href="login.html">登录</a>
+                <a href="register.html">注册</a>
+            </nav>
+            <p class="foot-copy">© <span id="foot-year">2026</span> 像素小屋 · 前端课程作业 · HTML / CSS / JavaScript</p>
+        </div>
+    </footer>
+
+    <script type="module" src="js/site.js"></script>
+    <script type="module" src="js/guestbook.js"></script>
+</body>
+</html>
